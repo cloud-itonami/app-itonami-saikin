@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-saikin-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiSaikin",
+  "ontologySha256": "f6182ab83aa7bb2f951cd8a4963a929606a118f739075f66dbe81f7739c81ab5",
+  "ontologyMetadataSha256": "4ed69a5e66b144255a5448eee01cccc6b06d0cafbb89d8ad2b722732c7386e7f",
+  "sdkTreeSha256": "a512156d5d44509879be876020f4cc8cd3b2813b950b1d8b6c3eda70726d6218",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "9b23bf9de267d92bd3efd2a8c5c7cfcca059afbc243c8ee4d59076390b6f50c2"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "4e128cb52606131633a1ff094f1d590ad89ef56e1dbfd132d9ea234426d0d0e3"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "bbf9ad51c97a7a4eb0eaf7d9005b07374faccdb3593f7bc853f5957a64a4e2ae"
+    },
+    {
+      "path": "sdk/ontology/actions/formColony.ts",
+      "sha256": "0fffce72f108383d88f5c1f0a5a59e2892b0303a114a33188add6ebe45515638"
+    },
+    {
+      "path": "sdk/ontology/actions/handoffToKi.ts",
+      "sha256": "414aff56e27872330a8f6dd4384f7fc44a299dea4d644439f6ee9733502200b0"
+    },
+    {
+      "path": "sdk/ontology/actions/lyseColony.ts",
+      "sha256": "f865c4d3aa605eca55497b3c0f6fec9bbcfe405c6577db72bf6945e5e33545ac"
+    },
+    {
+      "path": "sdk/ontology/actions/probeEnvironment.ts",
+      "sha256": "4eecf8edf569ecc5d5439a3b3002c66e963b77e85e5dadd8ea4e8376827fd2c2"
+    },
+    {
+      "path": "sdk/ontology/actions/transferSignal.ts",
+      "sha256": "8968cbea4e5bfefa7d28ccf27a804e6cb6d5f4fae69f8331ee71c47087bd62e8"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "c3ee2addcf6db680518980359fbb63ff161e87498ade445888b40464ffa2a443"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "dddaa889a13c4d9702628d53a8cde8184e3da681c35e3e7b8ec948b3edbadffb"
+    },
+    {
+      "path": "sdk/ontology/objects/ColonyRecord.ts",
+      "sha256": "604370f10100ea4e74671a6243fd8e8ecb4d24bd2e7d4e8f4d5bb80830c8d132"
+    },
+    {
+      "path": "sdk/ontology/objects/KiHandoffRecord.ts",
+      "sha256": "70f560748573c3d94ab5b86ba0545980b440f48cebc1a8a2b3627174bf774638"
+    },
+    {
+      "path": "sdk/ontology/objects/LocationRecord.ts",
+      "sha256": "ad24c31ae67bd0b0ff7848aee34883e5d50aa2a998262f48bebbe167a328d6bb"
+    },
+    {
+      "path": "sdk/ontology/objects/LyseRecord.ts",
+      "sha256": "95fd98b3510907c1faf1eebe3fe8c3f32e572eb8f5575553534757e102e689a9"
+    },
+    {
+      "path": "sdk/ontology/objects/ProbeRecord.ts",
+      "sha256": "3c2e7bcbec6b6ef637055a81cbe29cdc35a84e61102f0c1d520e04164e992827"
+    },
+    {
+      "path": "sdk/ontology/objects/TransferRecord.ts",
+      "sha256": "beebea977a961d4ea0cd514583ba55b3449090cc543d1cfc84aa68a1243ba74a"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-saikin
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.saikincolonyontology.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-saikin")
+  (:iri-base "https://itonami.cloud/ns/saikin-colony-ontology#")
+
+  (class :saikin-colony-ontology/ProbeRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:saikin-colony-ontology/DomainGovernedArtifact])
+    (:primary-key :saikin-colony-ontology/entityId)
+    (:required [:saikin-colony-ontology/entityId :saikin-colony-ontology/locationId :saikin-colony-ontology/signalData :saikin-colony-ontology/probeTimestamp :saikin-colony-ontology/probeStatus])
+    (:invariant "A colony cannot be formed without a preceding successful probe at the same location.")
+    (:meaning "governs the probe lifecycle"))
+
+  (class :saikin-colony-ontology/ColonyRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:saikin-colony-ontology/DomainGovernedArtifact])
+    (:primary-key :saikin-colony-ontology/entityId)
+    (:required [:saikin-colony-ontology/entityId :saikin-colony-ontology/originProbeId :saikin-colony-ontology/colonyStatus :saikin-colony-ontology/signalCount :saikin-colony-ontology/formedAt :saikin-colony-ontology/isActive])
+    (:invariant "A lysed colony must not accept further signal transfers and must remain in lysed status.")
+    (:meaning "governs colony state transitions"))
+
+  (class :saikin-colony-ontology/TransferRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:saikin-colony-ontology/DomainGovernedArtifact])
+    (:primary-key :saikin-colony-ontology/entityId)
+    (:required [:saikin-colony-ontology/entityId :saikin-colony-ontology/sourceColonyId :saikin-colony-ontology/targetColonyId :saikin-colony-ontology/transferredAt :saikin-colony-ontology/signalPayload])
+    (:invariant "Signal transfer requires both source and target colonies to be active (not lysed).")
+    (:meaning "governs inter-colony signal movement"))
+
+  (class :saikin-colony-ontology/KiHandoffRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:saikin-colony-ontology/DomainGovernedArtifact])
+    (:primary-key :saikin-colony-ontology/entityId)
+    (:required [:saikin-colony-ontology/entityId :saikin-colony-ontology/sourceColonyId :saikin-colony-ontology/formattedPayload :saikin-colony-ontology/handoffTimestamp :saikin-colony-ontology/isDelivered])
+    (:invariant "Ki handoff records must never indicate external delivery; isDelivered is always false.")
+    (:meaning "governs the display-only Ki handoff boundary"))
+
+  (class :saikin-colony-ontology/LocationRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:saikin-colony-ontology/DomainGovernedArtifact])
+    (:primary-key :saikin-colony-ontology/entityId)
+    (:required [:saikin-colony-ontology/entityId :saikin-colony-ontology/locationName :saikin-colony-ontology/probeCount :saikin-colony-ontology/lastProbedAt])
+    (:invariant "All records are persisted locally under storage key itonami.saikin.v1 with no external network operations declared.")
+    (:meaning "governs on-device storage constraints"))
+
+  (class :saikin-colony-ontology/LyseRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:saikin-colony-ontology/DomainGovernedArtifact])
+    (:primary-key :saikin-colony-ontology/entityId)
+    (:required [:saikin-colony-ontology/entityId :saikin-colony-ontology/colonyId :saikin-colony-ontology/releasedSignalCount :saikin-colony-ontology/lysedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A record of a colony being lysed, releasing its signals and ceasing activity."))
+
+  (relation :saikin-colony-ontology/probeAtLocation
+    (:from :saikin-colony-ontology/ProbeRecord)
+    (:to :saikin-colony-ontology/LocationRecord)
+    (:foreign-key :saikin-colony-ontology/entityId))
+
+  (relation :saikin-colony-ontology/colonyOriginatesFromProbe
+    (:from :saikin-colony-ontology/ColonyRecord)
+    (:to :saikin-colony-ontology/ProbeRecord)
+    (:foreign-key :saikin-colony-ontology/entityId))
+
+  (relation :saikin-colony-ontology/transferConnectsColonies
+    (:from :saikin-colony-ontology/TransferRecord)
+    (:to :saikin-colony-ontology/ColonyRecord)
+    (:foreign-key :saikin-colony-ontology/entityId))
+
+  (relation :saikin-colony-ontology/handoffFromColony
+    (:from :saikin-colony-ontology/KiHandoffRecord)
+    (:to :saikin-colony-ontology/ColonyRecord)
+    (:foreign-key :saikin-colony-ontology/entityId))
+
+  (relation :saikin-colony-ontology/lyseTargetsColony
+    (:from :saikin-colony-ontology/LyseRecord)
+    (:to :saikin-colony-ontology/ColonyRecord)
+    (:foreign-key :saikin-colony-ontology/entityId))
+
+  (action :saikin-colony-ontology/probe-environment
+    (:target :saikin-colony-ontology/ProbeRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new probe record at a specified location, capturing signal data separated by newlines or commas."))
+
+  (action :saikin-colony-ontology/form-colony
+    (:target :saikin-colony-ontology/ColonyRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Form a new colony at a location using signal data from a prior probe. Requires an existing probe record."))
+
+  (action :saikin-colony-ontology/transfer-signal
+    (:target :saikin-colony-ontology/TransferRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a horizontal signal transfer between two active colonies."))
+
+  (action :saikin-colony-ontology/handoff-to-ki
+    (:target :saikin-colony-ontology/KiHandoffRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Format colony signals into the Ki absorb input structure for display only. No external transmission occurs."))
+
+  (action :saikin-colony-ontology/lyse-colony
+    (:target :saikin-colony-ontology/LyseRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Lysis an active colony, releasing its signals and marking it as inactive."))
+
+)
