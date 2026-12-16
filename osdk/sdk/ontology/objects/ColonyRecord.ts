@@ -1,9 +1,9 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { LocationRecord } from './LocationRecord.js';
 import type { ProbeRecord } from './ProbeRecord.js';
 import type { TransferRecord } from './TransferRecord.js';
-import type { KiHandoffRecord } from './KiHandoffRecord.js';
 import type { LyseRecord } from './LyseRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -20,33 +20,44 @@ import type {
 
 export namespace ColonyRecord {
   export type PropertyKeys =
-    | 'colonyStatus'
+    | 'canonicalTargetId'
+    | 'colonyId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'formedAt'
     | 'governanceStatus'
-    | 'isActive'
+    | 'isAlive'
+    | 'locationId'
+    | 'lyseId'
+    | 'ontologyVerificationState'
     | 'originProbeId'
-    | 'signalCount'
+    | 'repositoryAnchorId'
+    | 'signalPayload'
+    | 'transferId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly colonies: ProbeRecord.ObjectSet;
-    readonly colony: $SingleLinkAccessor<TransferRecord>;
-    readonly lysedColony: $SingleLinkAccessor<LyseRecord>;
-    readonly sourceColony: $SingleLinkAccessor<KiHandoffRecord>;
+    readonly colonies: LocationRecord.ObjectSet;
+    readonly derivedProbes: ProbeRecord.ObjectSet;
+    readonly sourceColony: $SingleLinkAccessor<TransferRecord>;
+    readonly targetColony: $SingleLinkAccessor<LyseRecord>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ColonyStatus'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly colonyStatus: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ColonyId'
+     */
+    readonly colonyId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -59,12 +70,6 @@ export namespace ColonyRecord {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -86,9 +91,27 @@ export namespace ColonyRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'IsAlive'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly isAlive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LocationId'
+     */
+    readonly locationId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LyseId'
+     */
+    readonly lyseId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -98,9 +121,21 @@ export namespace ColonyRecord {
     /**
      *   property status: active
      *
-     *   display name: 'SignalCount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly signalCount: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SignalPayload'
+     */
+    readonly signalPayload: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TransferId'
+     */
+    readonly transferId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -134,16 +169,16 @@ export interface ColonyRecord extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ColonyRecord';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'colonyId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ColonyRecord.ObjectSet;
     props: ColonyRecord.Props;
     linksType: ColonyRecord.Links;
     strictProps: ColonyRecord.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'colonyId';
     apiName: 'ColonyRecord';
-    description: 'A bacterial colony formed at a probed location, carrying initial signal data from the probe.';
+    description: 'A bacterial colony formed at a probed location, carrying initial signal data.';
     displayName: 'Colony Record';
     icon: {
       type: 'blueprint';
@@ -152,27 +187,33 @@ export interface ColonyRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      colonies: $ObjectMetadata.Link<ProbeRecord, true>;
-      colony: $ObjectMetadata.Link<TransferRecord, false>;
-      lysedColony: $ObjectMetadata.Link<LyseRecord, false>;
-      sourceColony: $ObjectMetadata.Link<KiHandoffRecord, false>;
+      colonies: $ObjectMetadata.Link<LocationRecord, true>;
+      derivedProbes: $ObjectMetadata.Link<ProbeRecord, true>;
+      sourceColony: $ObjectMetadata.Link<TransferRecord, false>;
+      targetColony: $ObjectMetadata.Link<LyseRecord, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'colonyId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ColonyStatus'
+       *   display name: 'CanonicalTargetId'
        */
-      colonyStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ColonyId'
+       */
+      colonyId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,12 +226,6 @@ export interface ColonyRecord extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,9 +247,27 @@ export interface ColonyRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'IsAlive'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isAlive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LocationId'
+       */
+      locationId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LyseId'
+       */
+      lyseId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,9 +277,21 @@ export interface ColonyRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SignalCount'
+       *   display name: 'RepositoryAnchorId'
        */
-      signalCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SignalPayload'
+       */
+      signalPayload: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TransferId'
+       */
+      transferId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -242,7 +307,7 @@ export interface ColonyRecord extends $ObjectTypeDefinition {
     };
     rid: 'ri.ColonyRecord';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'colonyId';
     type: 'object';
     visibility: undefined;
   };
@@ -252,7 +317,7 @@ export const ColonyRecord = {
   type: 'object',
   apiName: 'ColonyRecord',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'colonyId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ColonyRecord',

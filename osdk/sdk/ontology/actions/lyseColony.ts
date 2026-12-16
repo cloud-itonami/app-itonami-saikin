@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace lyseColony {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     colonyId: {
       displayName: 'ColonyId';
       multiplicity: false;
@@ -28,12 +34,6 @@ export namespace lyseColony {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -53,11 +53,35 @@ export namespace lyseColony {
       nullable: false;
       type: 'timestamp';
     };
-    releasedSignalCount: {
-      displayName: 'ReleasedSignalCount';
+    lyseId: {
+      displayName: 'LyseId';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    releasedPayload: {
+      displayName: 'ReleasedPayload';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    signalReleased: {
+      displayName: 'SignalReleased';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -74,16 +98,16 @@ export namespace lyseColony {
   };
 
   /**
-   * Lysis an active colony, releasing its signals and marking it as inactive.
+   * Trigger lysis of a colony, releasing its signal and marking the colony as no longer alive.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly colonyId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
@@ -91,7 +115,15 @@ export namespace lyseColony {
 
     readonly lysedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly releasedSignalCount: ActionParam.PrimitiveType<'integer'>;
+    readonly lyseId: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly releasedPayload: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly signalReleased?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -101,7 +133,7 @@ export namespace lyseColony {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Lysis an active colony, releasing its signals and marking it as inactive.
+     * Trigger lysis of a colony, releasing its signal and marking the colony as no longer alive.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: lyseColony.Params,
@@ -116,27 +148,31 @@ export namespace lyseColony {
 }
 
 /**
- * Lysis an active colony, releasing its signals and marking it as inactive.
+ * Trigger lysis of a colony, releasing its signal and marking the colony as no longer alive.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} colonyId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"timestamp">} lysedAt
- * @param {ActionParam.PrimitiveType<"integer">} releasedSignalCount
+ * @param {ActionParam.PrimitiveType<"string">} lyseId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} releasedPayload
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"boolean">} [signalReleased]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface lyseColony extends ActionDefinition<lyseColony.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'lyseColony';
-    description: 'Lysis an active colony, releasing its signals and marking it as inactive.';
+    description: 'Trigger lysis of a colony, releasing its signal and marking the colony as no longer alive.';
     displayName: 'Lyse Colony';
     modifiedEntities: {
       LyseRecord: {

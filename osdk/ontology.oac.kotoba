@@ -2,115 +2,135 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.saikincolonyontology.ontology
+(ontology cloud.itonami.saikinbacterialcolony.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-saikin")
-  (:iri-base "https://itonami.cloud/ns/saikin-colony-ontology#")
+  (:iri-base "https://itonami.cloud/ns/saikin-bacterial-colony#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :saikin-colony-ontology/ProbeRecord
+  (class :saikin-bacterial-colony/ProbeRecord
     (:extends [:kotoba/Resource])
-    (:implements [:saikin-colony-ontology/DomainGovernedArtifact])
-    (:primary-key :saikin-colony-ontology/entityId)
-    (:required [:saikin-colony-ontology/entityId :saikin-colony-ontology/locationId :saikin-colony-ontology/signalData :saikin-colony-ontology/probeTimestamp :saikin-colony-ontology/probeStatus])
-    (:invariant "A colony cannot be formed without a preceding successful probe at the same location.")
-    (:meaning "governs the probe lifecycle"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :saikin-bacterial-colony/probeId)
+    (:required [:saikin-bacterial-colony/probeId :saikin-bacterial-colony/locationId :saikin-bacterial-colony/signalPayload :saikin-bacterial-colony/probedAt :saikin-bacterial-colony/probeValid :saikin-bacterial-colony/colonyId])
+    (:invariant "isAlive == true is required for any incoming transfer or lysis action on a ColonyRecord.")
+    (:meaning "Enforces that a colony cannot receive transfers or be lysed if it is not alive."))
 
-  (class :saikin-colony-ontology/ColonyRecord
+  (class :saikin-bacterial-colony/ColonyRecord
     (:extends [:kotoba/Resource])
-    (:implements [:saikin-colony-ontology/DomainGovernedArtifact])
-    (:primary-key :saikin-colony-ontology/entityId)
-    (:required [:saikin-colony-ontology/entityId :saikin-colony-ontology/originProbeId :saikin-colony-ontology/colonyStatus :saikin-colony-ontology/signalCount :saikin-colony-ontology/formedAt :saikin-colony-ontology/isActive])
-    (:invariant "A lysed colony must not accept further signal transfers and must remain in lysed status.")
-    (:meaning "governs colony state transitions"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :saikin-bacterial-colony/colonyId)
+    (:required [:saikin-bacterial-colony/colonyId :saikin-bacterial-colony/originProbeId :saikin-bacterial-colony/locationId :saikin-bacterial-colony/signalPayload :saikin-bacterial-colony/formedAt :saikin-bacterial-colony/isAlive :saikin-bacterial-colony/transferId :saikin-bacterial-colony/lyseId])
+    (:invariant "A ColonyRecord cannot be created unless a ProbeRecord with probeValid == true exists for the same locationId.")
+    (:meaning "Ensures colony formation requires a prior valid probe at the same location."))
 
-  (class :saikin-colony-ontology/TransferRecord
+  (class :saikin-bacterial-colony/TransferRecord
     (:extends [:kotoba/Resource])
-    (:implements [:saikin-colony-ontology/DomainGovernedArtifact])
-    (:primary-key :saikin-colony-ontology/entityId)
-    (:required [:saikin-colony-ontology/entityId :saikin-colony-ontology/sourceColonyId :saikin-colony-ontology/targetColonyId :saikin-colony-ontology/transferredAt :saikin-colony-ontology/signalPayload])
-    (:invariant "Signal transfer requires both source and target colonies to be active (not lysed).")
-    (:meaning "governs inter-colony signal movement"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :saikin-bacterial-colony/transferId)
+    (:required [:saikin-bacterial-colony/transferId :saikin-bacterial-colony/sourceColonyId :saikin-bacterial-colony/targetColonyId :saikin-bacterial-colony/transferredPayload :saikin-bacterial-colony/transferredAt :saikin-bacterial-colony/transferComplete])
+    (:invariant "egressPermitted must always be false on KiHandoffRecord; no action may produce outbound network effects.")
+    (:meaning "Guarantees no external data transmission occurs in this domain."))
 
-  (class :saikin-colony-ontology/KiHandoffRecord
+  (class :saikin-bacterial-colony/LyseRecord
     (:extends [:kotoba/Resource])
-    (:implements [:saikin-colony-ontology/DomainGovernedArtifact])
-    (:primary-key :saikin-colony-ontology/entityId)
-    (:required [:saikin-colony-ontology/entityId :saikin-colony-ontology/sourceColonyId :saikin-colony-ontology/formattedPayload :saikin-colony-ontology/handoffTimestamp :saikin-colony-ontology/isDelivered])
-    (:invariant "Ki handoff records must never indicate external delivery; isDelivered is always false.")
-    (:meaning "governs the display-only Ki handoff boundary"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :saikin-bacterial-colony/lyseId)
+    (:required [:saikin-bacterial-colony/lyseId :saikin-bacterial-colony/colonyId :saikin-bacterial-colony/releasedPayload :saikin-bacterial-colony/lysedAt :saikin-bacterial-colony/signalReleased])
+    (:invariant "transferredPayload on TransferRecord must be a subset of the sourceColonyId's current signalPayload.")
+    (:meaning "Validates that signal payloads maintain their structural format through transfers."))
 
-  (class :saikin-colony-ontology/LocationRecord
+  (class :saikin-bacterial-colony/KiHandoffRecord
     (:extends [:kotoba/Resource])
-    (:implements [:saikin-colony-ontology/DomainGovernedArtifact])
-    (:primary-key :saikin-colony-ontology/entityId)
-    (:required [:saikin-colony-ontology/entityId :saikin-colony-ontology/locationName :saikin-colony-ontology/probeCount :saikin-colony-ontology/lastProbedAt])
-    (:invariant "All records are persisted locally under storage key itonami.saikin.v1 with no external network operations declared.")
-    (:meaning "governs on-device storage constraints"))
-
-  (class :saikin-colony-ontology/LyseRecord
-    (:extends [:kotoba/Resource])
-    (:implements [:saikin-colony-ontology/DomainGovernedArtifact])
-    (:primary-key :saikin-colony-ontology/entityId)
-    (:required [:saikin-colony-ontology/entityId :saikin-colony-ontology/colonyId :saikin-colony-ontology/releasedSignalCount :saikin-colony-ontology/lysedAt])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :saikin-bacterial-colony/handoffId)
+    (:required [:saikin-bacterial-colony/handoffId :saikin-bacterial-colony/sourceColonyId :saikin-bacterial-colony/formattedPayload :saikin-bacterial-colony/preparedAt])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A record of a colony being lysed, releasing its signals and ceasing activity."))
+    (:meaning "A formatted record prepared for Ki absorb input, displayed locally but not transmitted externally."))
 
-  (relation :saikin-colony-ontology/probeAtLocation
-    (:from :saikin-colony-ontology/ProbeRecord)
-    (:to :saikin-colony-ontology/LocationRecord)
-    (:foreign-key :saikin-colony-ontology/entityId))
+  (class :saikin-bacterial-colony/LocationRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :saikin-bacterial-colony/locationId)
+    (:required [:saikin-bacterial-colony/locationId :saikin-bacterial-colony/locationName :saikin-bacterial-colony/environmentType :saikin-bacterial-colony/registeredAt :saikin-bacterial-colony/isActive :saikin-bacterial-colony/probeId :saikin-bacterial-colony/colonyId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A geographic or logical location where probes and colonies can exist."))
 
-  (relation :saikin-colony-ontology/colonyOriginatesFromProbe
-    (:from :saikin-colony-ontology/ColonyRecord)
-    (:to :saikin-colony-ontology/ProbeRecord)
-    (:foreign-key :saikin-colony-ontology/entityId))
+  (relation :saikin-bacterial-colony/probeAtLocation
+    (:from :saikin-bacterial-colony/ProbeRecord)
+    (:to :saikin-bacterial-colony/LocationRecord)
+    (:foreign-key :saikin-bacterial-colony/probeId))
 
-  (relation :saikin-colony-ontology/transferConnectsColonies
-    (:from :saikin-colony-ontology/TransferRecord)
-    (:to :saikin-colony-ontology/ColonyRecord)
-    (:foreign-key :saikin-colony-ontology/entityId))
+  (relation :saikin-bacterial-colony/colonyAtLocation
+    (:from :saikin-bacterial-colony/ColonyRecord)
+    (:to :saikin-bacterial-colony/LocationRecord)
+    (:foreign-key :saikin-bacterial-colony/colonyId))
 
-  (relation :saikin-colony-ontology/handoffFromColony
-    (:from :saikin-colony-ontology/KiHandoffRecord)
-    (:to :saikin-colony-ontology/ColonyRecord)
-    (:foreign-key :saikin-colony-ontology/entityId))
+  (relation :saikin-bacterial-colony/colonyOriginProbe
+    (:from :saikin-bacterial-colony/ColonyRecord)
+    (:to :saikin-bacterial-colony/ProbeRecord)
+    (:foreign-key :saikin-bacterial-colony/colonyId))
 
-  (relation :saikin-colony-ontology/lyseTargetsColony
-    (:from :saikin-colony-ontology/LyseRecord)
-    (:to :saikin-colony-ontology/ColonyRecord)
-    (:foreign-key :saikin-colony-ontology/entityId))
+  (relation :saikin-bacterial-colony/transferSourceColony
+    (:from :saikin-bacterial-colony/TransferRecord)
+    (:to :saikin-bacterial-colony/ColonyRecord)
+    (:foreign-key :saikin-bacterial-colony/transferId))
 
-  (action :saikin-colony-ontology/probe-environment
-    (:target :saikin-colony-ontology/ProbeRecord)
+  (relation :saikin-bacterial-colony/lyseTargetColony
+    (:from :saikin-bacterial-colony/LyseRecord)
+    (:to :saikin-bacterial-colony/ColonyRecord)
+    (:foreign-key :saikin-bacterial-colony/lyseId))
+
+  (cross-relation :saikin-bacterial-colony/saikinBacterialColonyToRepositoryAnchor
+    (:from :saikin-bacterial-colony/ProbeRecord)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :saikin-bacterial-colony/repositoryAnchorId))
+
+  (cross-relation :saikin-bacterial-colony/saikinBacterialColonyToCanonicalParent
+    (:from :saikin-bacterial-colony/ProbeRecord)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :saikin-bacterial-colony/canonicalTargetId))
+
+  (action :saikin-bacterial-colony/probe-environment
+    (:target :saikin-bacterial-colony/ProbeRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
     (:meaning "Create a new probe record at a specified location, capturing signal data separated by newlines or commas."))
 
-  (action :saikin-colony-ontology/form-colony
-    (:target :saikin-colony-ontology/ColonyRecord)
+  (action :saikin-bacterial-colony/form-colony
+    (:target :saikin-bacterial-colony/ColonyRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Form a new colony at a location using signal data from a prior probe. Requires an existing probe record."))
+    (:meaning "Create a new colony record seeded from a prior probe at the same location. Requires a valid probe to exist first."))
 
-  (action :saikin-colony-ontology/transfer-signal
-    (:target :saikin-colony-ontology/TransferRecord)
+  (action :saikin-bacterial-colony/transfer-signal
+    (:target :saikin-bacterial-colony/TransferRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Record a horizontal signal transfer between two active colonies."))
+    (:meaning "Record a horizontal gene transfer event between two living colonies, moving signal payload from source to target."))
 
-  (action :saikin-colony-ontology/handoff-to-ki
-    (:target :saikin-colony-ontology/KiHandoffRecord)
+  (action :saikin-bacterial-colony/lyse-colony
+    (:target :saikin-bacterial-colony/LyseRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Format colony signals into the Ki absorb input structure for display only. No external transmission occurs."))
+    (:meaning "Trigger lysis of a colony, releasing its signal and marking the colony as no longer alive."))
 
-  (action :saikin-colony-ontology/lyse-colony
-    (:target :saikin-colony-ontology/LyseRecord)
+  (action :saikin-bacterial-colony/handoff-to-ki
+    (:target :saikin-bacterial-colony/KiHandoffRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Lysis an active colony, releasing its signals and marking it as inactive."))
+    (:meaning "Format colony data into Ki absorb input structure for local display only. No external transmission occurs."))
 
 )

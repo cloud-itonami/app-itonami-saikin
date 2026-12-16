@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace probeEnvironment {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    colonyId: {
+      displayName: 'ColonyId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -22,12 +34,6 @@ export namespace probeEnvironment {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -47,20 +53,38 @@ export namespace probeEnvironment {
       nullable: false;
       type: 'string';
     };
-    probeStatus: {
-      displayName: 'ProbeStatus';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    probeTimestamp: {
-      displayName: 'ProbeTimestamp';
+    probedAt: {
+      displayName: 'ProbedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    signalData: {
-      displayName: 'SignalData';
+    probeId: {
+      displayName: 'ProbeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    probeValid: {
+      displayName: 'ProbeValid';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    signalPayload: {
+      displayName: 'SignalPayload';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -83,11 +107,13 @@ export namespace probeEnvironment {
    * Create a new probe record at a specified location, capturing signal data separated by newlines or commas.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly colonyId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
@@ -95,11 +121,17 @@ export namespace probeEnvironment {
 
     readonly locationId: ActionParam.PrimitiveType<'string'>;
 
-    readonly probeStatus?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly probeTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly probedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly signalData: ActionParam.PrimitiveType<'string'>;
+    readonly probeId: ActionParam.PrimitiveType<'string'>;
+
+    readonly probeValid?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly signalPayload: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -130,15 +162,19 @@ export namespace probeEnvironment {
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [colonyId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} locationId
- * @param {ActionParam.PrimitiveType<"string">} [probeStatus]
- * @param {ActionParam.PrimitiveType<"timestamp">} probeTimestamp
- * @param {ActionParam.PrimitiveType<"string">} signalData
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} probedAt
+ * @param {ActionParam.PrimitiveType<"string">} probeId
+ * @param {ActionParam.PrimitiveType<"boolean">} [probeValid]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} signalPayload
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */

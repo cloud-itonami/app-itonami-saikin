@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-saikin under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,20 +128,24 @@ export const objProbeRecord = defineObject({
   apiName: "ProbeRecord",
   displayName: "Probe Record",
   pluralDisplayName: "Probe Records",
-  description: "A record of an environment probe conducted at a specific location, capturing signal data.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+  description: "An environment probe at a specific location, capturing signal data before colony formation.",
+  primaryKeyPropertyApiName: "probeId",
+  titlePropertyApiName: "probeId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
+    probeId: str(),
     locationId: str(),
-    signalData: str(),
-    probeTimestamp: ts(),
-    probeStatus: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    signalPayload: str(),
+    probedAt: ts(),
+    probeValid: bool(),
+    colonyId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -107,21 +155,26 @@ export const objColonyRecord = defineObject({
   apiName: "ColonyRecord",
   displayName: "Colony Record",
   pluralDisplayName: "Colony Records",
-  description: "A bacterial colony formed at a probed location, carrying initial signal data from the probe.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+  description: "A bacterial colony formed at a probed location, carrying initial signal data.",
+  primaryKeyPropertyApiName: "colonyId",
+  titlePropertyApiName: "colonyId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
+    colonyId: str(),
     originProbeId: str(),
-    colonyStatus: str(),
-    signalCount: int(),
+    locationId: str(),
+    signalPayload: str(),
     formedAt: ts(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isAlive: bool(),
+    transferId: str(),
+    lyseId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -131,65 +184,24 @@ export const objTransferRecord = defineObject({
   apiName: "TransferRecord",
   displayName: "Transfer Record",
   pluralDisplayName: "Transfer Records",
-  description: "A record of horizontal signal transfer between two colonies.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+  description: "A horizontal gene transfer event between two colonies.",
+  primaryKeyPropertyApiName: "transferId",
+  titlePropertyApiName: "transferId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
+    transferId: str(),
     sourceColonyId: str(),
     targetColonyId: str(),
+    transferredPayload: str(),
     transferredAt: ts(),
-    signalPayload: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objKiHandoffRecord = defineObject({
-  apiName: "KiHandoffRecord",
-  displayName: "Ki Handoff Record",
-  pluralDisplayName: "Ki Handoff Records",
-  description: "A record representing the formatted output prepared for Ki absorb input, not actually sent anywhere.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    sourceColonyId: str(),
-    formattedPayload: str(),
-    handoffTimestamp: ts(),
-    isDelivered: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objLocationRecord = defineObject({
-  apiName: "LocationRecord",
-  displayName: "Location Record",
-  pluralDisplayName: "Location Records",
-  description: "A geographic or logical location where probes are conducted and colonies form.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    locationName: str(),
-    probeCount: int(),
-    lastProbedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    transferComplete: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -199,19 +211,76 @@ export const objLyseRecord = defineObject({
   apiName: "LyseRecord",
   displayName: "Lyse Record",
   pluralDisplayName: "Lyse Records",
-  description: "A record of a colony being lysed, releasing its signals and ceasing activity.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+  description: "A lysis event that terminates a colony and releases its signal.",
+  primaryKeyPropertyApiName: "lyseId",
+  titlePropertyApiName: "lyseId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
+    lyseId: str(),
     colonyId: str(),
-    releasedSignalCount: int(),
+    releasedPayload: str(),
     lysedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    signalReleased: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objKiHandoffRecord = defineObject({
+  apiName: "KiHandoffRecord",
+  displayName: "Ki Handoff Record",
+  pluralDisplayName: "Ki Handoff Records",
+  description: "A formatted record prepared for Ki absorb input, displayed locally but not transmitted externally.",
+  primaryKeyPropertyApiName: "handoffId",
+  titlePropertyApiName: "handoffId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    handoffId: str(),
+    sourceColonyId: str(),
+    formattedPayload: str(),
+    preparedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objLocationRecord = defineObject({
+  apiName: "LocationRecord",
+  displayName: "Location Record",
+  pluralDisplayName: "Location Records",
+  description: "A geographic or logical location where probes and colonies can exist.",
+  primaryKeyPropertyApiName: "locationId",
+  titlePropertyApiName: "locationId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    locationId: str(),
+    locationName: str(),
+    environmentType: str(),
+    registeredAt: ts(),
+    isActive: bool(),
+    probeId: str(),
+    colonyId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -237,17 +306,40 @@ export const linkProbeAtLocation = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "probeId",
 });
 
-export const linkColonyOriginatesFromProbe = defineLink({
-  apiName: "colonyOriginatesFromProbe",
+export const linkColonyAtLocation = defineLink({
+  apiName: "colonyAtLocation",
   one: {
     object: objColonyRecord,
     metadata: {
       apiName: "colonies",
       displayName: "colonies",
       pluralDisplayName: "colonies",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objLocationRecord,
+    metadata: {
+      apiName: "locationRef2",
+      displayName: "locationRef2",
+      pluralDisplayName: "locationRef2",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "colonyId",
+});
+
+export const linkColonyOriginProbe = defineLink({
+  apiName: "colonyOriginProbe",
+  one: {
+    object: objColonyRecord,
+    metadata: {
+      apiName: "derivedProbes",
+      displayName: "derivedProbes",
+      pluralDisplayName: "derivedProbes",
       visibility: "NORMAL",
     },
   },
@@ -260,40 +352,17 @@ export const linkColonyOriginatesFromProbe = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "colonyId",
 });
 
-export const linkTransferConnectsColonies = defineLink({
-  apiName: "transferConnectsColonies",
+export const linkTransferSourceColony = defineLink({
+  apiName: "transferSourceColony",
   one: {
     object: objTransferRecord,
     metadata: {
-      apiName: "transfers",
-      displayName: "transfers",
-      pluralDisplayName: "transfers",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objColonyRecord,
-    metadata: {
-      apiName: "colony",
-      displayName: "colony",
-      pluralDisplayName: "colony",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkHandoffFromColony = defineLink({
-  apiName: "handoffFromColony",
-  one: {
-    object: objKiHandoffRecord,
-    metadata: {
-      apiName: "handoffs",
-      displayName: "handoffs",
-      pluralDisplayName: "handoffs",
+      apiName: "outgoingTransfers",
+      displayName: "outgoingTransfers",
+      pluralDisplayName: "outgoingTransfers",
       visibility: "NORMAL",
     },
   },
@@ -306,30 +375,76 @@ export const linkHandoffFromColony = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "transferId",
 });
 
-export const linkLyseTargetsColony = defineLink({
-  apiName: "lyseTargetsColony",
+export const linkLyseTargetColony = defineLink({
+  apiName: "lyseTargetColony",
   one: {
     object: objLyseRecord,
     metadata: {
-      apiName: "lyseRecords",
-      displayName: "lyseRecords",
-      pluralDisplayName: "lyseRecords",
+      apiName: "lysisEvents",
+      displayName: "lysisEvents",
+      pluralDisplayName: "lysisEvents",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objColonyRecord,
     metadata: {
-      apiName: "lysedColony",
-      displayName: "lysedColony",
-      pluralDisplayName: "lysedColony",
+      apiName: "targetColony",
+      displayName: "targetColony",
+      pluralDisplayName: "targetColony",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "lyseId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "saikinBacterialColonyToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "saikinBacterialColonyGovernedRecords",
+      displayName: "saikinBacterialColonyGovernedRecords",
+      pluralDisplayName: "saikinBacterialColonyGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objProbeRecord,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "saikinBacterialColonyToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "saikinBacterialColonyDomainItems",
+      displayName: "saikinBacterialColonyDomainItems",
+      pluralDisplayName: "saikinBacterialColonyDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objProbeRecord,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionProbeEnvironment = defineCreateObjectAction({
@@ -339,10 +454,10 @@ export const actionProbeEnvironment = defineCreateObjectAction({
   description: "Create a new probe record at a specified location, capturing signal data separated by newlines or commas.",
   status: "active",
   parameterConfiguration: {
-    entityId: reqStr(),
+    probeId: reqStr(),
     locationId: reqStr(),
-    signalData: reqStr(),
-    probeTimestamp: reqTs(),
+    signalPayload: reqStr(),
+    probedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -355,13 +470,13 @@ export const actionFormColony = defineCreateObjectAction({
   objectType: objColonyRecord,
   apiName: "form-colony",
   displayName: "Form Colony",
-  description: "Form a new colony at a location using signal data from a prior probe. Requires an existing probe record.",
+  description: "Create a new colony record seeded from a prior probe at the same location. Requires a valid probe to exist first.",
   status: "active",
   parameterConfiguration: {
-    entityId: reqStr(),
+    colonyId: reqStr(),
     originProbeId: reqStr(),
-    colonyStatus: reqStr(),
-    signalCount: reqInt(),
+    locationId: reqStr(),
+    signalPayload: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -374,32 +489,13 @@ export const actionTransferSignal = defineCreateObjectAction({
   objectType: objTransferRecord,
   apiName: "transfer-signal",
   displayName: "Transfer Signal",
-  description: "Record a horizontal signal transfer between two active colonies.",
+  description: "Record a horizontal gene transfer event between two living colonies, moving signal payload from source to target.",
   status: "active",
   parameterConfiguration: {
-    entityId: reqStr(),
+    transferId: reqStr(),
     sourceColonyId: reqStr(),
     targetColonyId: reqStr(),
-    transferredAt: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionHandoffToKi = defineCreateObjectAction({
-  objectType: objKiHandoffRecord,
-  apiName: "handoff-to-ki",
-  displayName: "Handoff to Ki",
-  description: "Format colony signals into the Ki absorb input structure for display only. No external transmission occurs.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    sourceColonyId: reqStr(),
-    formattedPayload: reqStr(),
-    handoffTimestamp: reqTs(),
+    transferredPayload: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -412,13 +508,32 @@ export const actionLyseColony = defineCreateObjectAction({
   objectType: objLyseRecord,
   apiName: "lyse-colony",
   displayName: "Lyse Colony",
-  description: "Lysis an active colony, releasing its signals and marking it as inactive.",
+  description: "Trigger lysis of a colony, releasing its signal and marking the colony as no longer alive.",
   status: "active",
   parameterConfiguration: {
-    entityId: reqStr(),
+    lyseId: reqStr(),
     colonyId: reqStr(),
-    releasedSignalCount: reqInt(),
+    releasedPayload: reqStr(),
     lysedAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionHandoffToKi = defineCreateObjectAction({
+  objectType: objKiHandoffRecord,
+  apiName: "handoff-to-ki",
+  displayName: "Handoff to Ki",
+  description: "Format colony data into Ki absorb input structure for local display only. No external transmission occurs.",
+  status: "active",
+  parameterConfiguration: {
+    handoffId: reqStr(),
+    sourceColonyId: reqStr(),
+    formattedPayload: reqStr(),
+    preparedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

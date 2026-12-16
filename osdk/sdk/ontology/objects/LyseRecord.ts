@@ -17,22 +17,32 @@ import type {
 
 export namespace LyseRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'colonyId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'lysedAt'
-    | 'releasedSignalCount'
+    | 'lyseId'
+    | 'ontologyVerificationState'
+    | 'releasedPayload'
+    | 'repositoryAnchorId'
+    | 'signalReleased'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly lyseRecords: ColonyRecord.ObjectSet;
+    readonly lysisEvents: ColonyRecord.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -54,12 +64,6 @@ export namespace LyseRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -78,9 +82,33 @@ export namespace LyseRecord {
     /**
      *   property status: active
      *
-     *   display name: 'ReleasedSignalCount'
+     *   display name: 'LyseId'
      */
-    readonly releasedSignalCount: $PropType['integer'] | undefined;
+    readonly lyseId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReleasedPayload'
+     */
+    readonly releasedPayload: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SignalReleased'
+     */
+    readonly signalReleased: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -114,16 +142,16 @@ export interface LyseRecord extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'LyseRecord';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'lyseId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: LyseRecord.ObjectSet;
     props: LyseRecord.Props;
     linksType: LyseRecord.Links;
     strictProps: LyseRecord.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'lyseId';
     apiName: 'LyseRecord';
-    description: 'A record of a colony being lysed, releasing its signals and ceasing activity.';
+    description: 'A lysis event that terminates a colony and releases its signal.';
     displayName: 'Lyse Record';
     icon: {
       type: 'blueprint';
@@ -132,18 +160,24 @@ export interface LyseRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      lyseRecords: $ObjectMetadata.Link<ColonyRecord, true>;
+      lysisEvents: $ObjectMetadata.Link<ColonyRecord, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'lyseId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -165,12 +199,6 @@ export interface LyseRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -189,9 +217,33 @@ export interface LyseRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ReleasedSignalCount'
+       *   display name: 'LyseId'
        */
-      releasedSignalCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      lyseId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReleasedPayload'
+       */
+      releasedPayload: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SignalReleased'
+       */
+      signalReleased: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,7 +259,7 @@ export interface LyseRecord extends $ObjectTypeDefinition {
     };
     rid: 'ri.LyseRecord';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'lyseId';
     type: 'object';
     visibility: undefined;
   };
@@ -217,7 +269,7 @@ export const LyseRecord = {
   type: 'object',
   apiName: 'LyseRecord',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'lyseId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.LyseRecord',

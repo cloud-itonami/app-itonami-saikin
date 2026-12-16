@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ProbeRecord } from './ProbeRecord.js';
+import type { ColonyRecord } from './ColonyRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,22 +18,41 @@ import type {
 
 export namespace LocationRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'colonyId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
+    | 'environmentType'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastProbedAt'
+    | 'isActive'
+    | 'locationId'
     | 'locationName'
-    | 'probeCount'
+    | 'ontologyVerificationState'
+    | 'probeId'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly location: $SingleLinkAccessor<ProbeRecord>;
+    readonly locationRef2: $SingleLinkAccessor<ColonyRecord>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ColonyId'
+     */
+    readonly colonyId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -48,9 +68,9 @@ export namespace LocationRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EnvironmentType'
      */
-    readonly entityId: $PropType['string'];
+    readonly environmentType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -66,9 +86,15 @@ export namespace LocationRecord {
     /**
      *   property status: active
      *
-     *   display name: 'LastProbedAt'
+     *   display name: 'IsActive'
      */
-    readonly lastProbedAt: $PropType['timestamp'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LocationId'
+     */
+    readonly locationId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -78,9 +104,27 @@ export namespace LocationRecord {
     /**
      *   property status: active
      *
-     *   display name: 'ProbeCount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly probeCount: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ProbeId'
+     */
+    readonly probeId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegisteredAt'
+     */
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,16 +158,16 @@ export interface LocationRecord extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'LocationRecord';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'locationId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: LocationRecord.ObjectSet;
     props: LocationRecord.Props;
     linksType: LocationRecord.Links;
     strictProps: LocationRecord.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'locationId';
     apiName: 'LocationRecord';
-    description: 'A geographic or logical location where probes are conducted and colonies form.';
+    description: 'A geographic or logical location where probes and colonies can exist.';
     displayName: 'Location Record';
     icon: {
       type: 'blueprint';
@@ -132,18 +176,31 @@ export interface LocationRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       location: $ObjectMetadata.Link<ProbeRecord, false>;
+      locationRef2: $ObjectMetadata.Link<ColonyRecord, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'locationId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ColonyId'
+       */
+      colonyId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -159,9 +216,9 @@ export interface LocationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EnvironmentType'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      environmentType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -177,9 +234,15 @@ export interface LocationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastProbedAt'
+       *   display name: 'IsActive'
        */
-      lastProbedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LocationId'
+       */
+      locationId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,9 +252,27 @@ export interface LocationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProbeCount'
+       *   display name: 'OntologyVerificationState'
        */
-      probeCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ProbeId'
+       */
+      probeId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegisteredAt'
+       */
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,7 +288,7 @@ export interface LocationRecord extends $ObjectTypeDefinition {
     };
     rid: 'ri.LocationRecord';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'locationId';
     type: 'object';
     visibility: undefined;
   };
@@ -217,7 +298,7 @@ export const LocationRecord = {
   type: 'object',
   apiName: 'LocationRecord',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'locationId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.LocationRecord',

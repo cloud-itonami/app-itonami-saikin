@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ColonyRecord } from './ColonyRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +16,29 @@ import type {
 
 export namespace KiHandoffRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'formattedPayload'
     | 'governanceStatus'
-    | 'handoffTimestamp'
-    | 'isDelivered'
+    | 'handoffId'
+    | 'ontologyVerificationState'
+    | 'preparedAt'
+    | 'repositoryAnchorId'
     | 'sourceColonyId'
     | 'updatedAt'
     | 'validationDigest';
 
-  export interface Links {
-    readonly handoffs: ColonyRecord.ObjectSet;
-  }
+  export type Links = {};
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,12 +51,6 @@ export namespace KiHandoffRecord {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -73,15 +72,27 @@ export namespace KiHandoffRecord {
     /**
      *   property status: active
      *
-     *   display name: 'HandoffTimestamp'
+     *   display name: 'HandoffId'
      */
-    readonly handoffTimestamp: $PropType['timestamp'] | undefined;
+    readonly handoffId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'IsDelivered'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isDelivered: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PreparedAt'
+     */
+    readonly preparedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,16 +132,16 @@ export interface KiHandoffRecord extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'KiHandoffRecord';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'handoffId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: KiHandoffRecord.ObjectSet;
     props: KiHandoffRecord.Props;
     linksType: KiHandoffRecord.Links;
     strictProps: KiHandoffRecord.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'handoffId';
     apiName: 'KiHandoffRecord';
-    description: 'A record representing the formatted output prepared for Ki absorb input, not actually sent anywhere.';
+    description: 'A formatted record prepared for Ki absorb input, displayed locally but not transmitted externally.';
     displayName: 'Ki Handoff Record';
     icon: {
       type: 'blueprint';
@@ -139,18 +150,22 @@ export interface KiHandoffRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
-    links: {
-      handoffs: $ObjectMetadata.Link<ColonyRecord, true>;
-    };
+    links: {};
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'handoffId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -163,12 +178,6 @@ export interface KiHandoffRecord extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,15 +199,27 @@ export interface KiHandoffRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HandoffTimestamp'
+       *   display name: 'HandoffId'
        */
-      handoffTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      handoffId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsDelivered'
+       *   display name: 'OntologyVerificationState'
        */
-      isDelivered: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PreparedAt'
+       */
+      preparedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,7 +241,7 @@ export interface KiHandoffRecord extends $ObjectTypeDefinition {
     };
     rid: 'ri.KiHandoffRecord';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'handoffId';
     type: 'object';
     visibility: undefined;
   };
@@ -230,7 +251,7 @@ export const KiHandoffRecord = {
   type: 'object',
   apiName: 'KiHandoffRecord',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'handoffId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.KiHandoffRecord',

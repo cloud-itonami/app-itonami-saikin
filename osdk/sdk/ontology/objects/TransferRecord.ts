@@ -17,23 +17,33 @@ import type {
 
 export namespace TransferRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'signalPayload'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'sourceColonyId'
     | 'targetColonyId'
+    | 'transferComplete'
+    | 'transferId'
     | 'transferredAt'
+    | 'transferredPayload'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly transfers: ColonyRecord.ObjectSet;
+    readonly outgoingTransfers: ColonyRecord.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -49,12 +59,6 @@ export namespace TransferRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -67,9 +71,15 @@ export namespace TransferRecord {
     /**
      *   property status: active
      *
-     *   display name: 'SignalPayload'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly signalPayload: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +95,27 @@ export namespace TransferRecord {
     /**
      *   property status: active
      *
+     *   display name: 'TransferComplete'
+     */
+    readonly transferComplete: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TransferId'
+     */
+    readonly transferId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'TransferredAt'
      */
     readonly transferredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TransferredPayload'
+     */
+    readonly transferredPayload: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,16 +149,16 @@ export interface TransferRecord extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'TransferRecord';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'transferId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: TransferRecord.ObjectSet;
     props: TransferRecord.Props;
     linksType: TransferRecord.Links;
     strictProps: TransferRecord.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'transferId';
     apiName: 'TransferRecord';
-    description: 'A record of horizontal signal transfer between two colonies.';
+    description: 'A horizontal gene transfer event between two colonies.';
     displayName: 'Transfer Record';
     icon: {
       type: 'blueprint';
@@ -139,18 +167,24 @@ export interface TransferRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      transfers: $ObjectMetadata.Link<ColonyRecord, true>;
+      outgoingTransfers: $ObjectMetadata.Link<ColonyRecord, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'transferId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -166,12 +200,6 @@ export interface TransferRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -184,9 +212,15 @@ export interface TransferRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SignalPayload'
+       *   display name: 'OntologyVerificationState'
        */
-      signalPayload: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +236,27 @@ export interface TransferRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'TransferComplete'
+       */
+      transferComplete: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TransferId'
+       */
+      transferId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'TransferredAt'
        */
       transferredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TransferredPayload'
+       */
+      transferredPayload: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,7 +272,7 @@ export interface TransferRecord extends $ObjectTypeDefinition {
     };
     rid: 'ri.TransferRecord';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'transferId';
     type: 'object';
     visibility: undefined;
   };
@@ -230,7 +282,7 @@ export const TransferRecord = {
   type: 'object',
   apiName: 'TransferRecord',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'transferId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.TransferRecord',
