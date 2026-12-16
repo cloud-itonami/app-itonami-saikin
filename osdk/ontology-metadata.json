@@ -2,7 +2,7 @@
   "actionTypes": {
     "form-colony": {
       "apiName": "form-colony",
-      "description": "Form a new colony at a location using signal data from a prior probe. Requires an existing probe record.",
+      "description": "Create a new colony record seeded from a prior probe at the same location. Requires a valid probe to exist first.",
       "displayName": "Form Colony",
       "operations": [
         {
@@ -11,12 +11,21 @@
         }
       ],
       "parameters": {
-        "colonyStatus": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ColonyStatus",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "colonyId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ColonyId",
           "required": true,
           "typeClasses": []
         },
@@ -35,15 +44,6 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -118,12 +118,39 @@
             }
           }
         },
-        "isActive": {
+        "isAlive": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsActive",
+          "displayName": "IsAlive",
+          "required": false,
+          "typeClasses": []
+        },
+        "locationId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "LocationId",
+          "required": true,
+          "typeClasses": []
+        },
+        "lyseId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "LyseId",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -136,13 +163,31 @@
           "required": true,
           "typeClasses": []
         },
-        "signalCount": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "SignalCount",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "signalPayload": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SignalPayload",
           "required": true,
+          "typeClasses": []
+        },
+        "transferId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TransferId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -169,7 +214,7 @@
     },
     "handoff-to-ki": {
       "apiName": "handoff-to-ki",
-      "description": "Format colony signals into the Ki absorb input structure for display only. No external transmission occurs.",
+      "description": "Format colony data into Ki absorb input structure for local display only. No external transmission occurs.",
       "displayName": "Handoff to Ki",
       "operations": [
         {
@@ -178,6 +223,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -193,15 +247,6 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -276,21 +321,39 @@
             }
           }
         },
-        "handoffTimestamp": {
+        "handoffId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "HandoffId",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "preparedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "HandoffTimestamp",
+          "displayName": "PreparedAt",
           "required": true,
           "typeClasses": []
         },
-        "isDelivered": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsDelivered",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -327,7 +390,7 @@
     },
     "lyse-colony": {
       "apiName": "lyse-colony",
-      "description": "Lysis an active colony, releasing its signals and marking it as inactive.",
+      "description": "Trigger lysis of a colony, releasing its signal and marking the colony as no longer alive.",
       "displayName": "Lyse Colony",
       "operations": [
         {
@@ -336,6 +399,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "colonyId": {
           "dataType": {
             "type": "string"
@@ -360,15 +432,6 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -434,6 +497,15 @@
             }
           }
         },
+        "lyseId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "LyseId",
+          "required": true,
+          "typeClasses": []
+        },
         "lysedAt": {
           "dataType": {
             "type": "timestamp"
@@ -443,13 +515,40 @@
           "required": true,
           "typeClasses": []
         },
-        "releasedSignalCount": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ReleasedSignalCount",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "releasedPayload": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReleasedPayload",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "signalReleased": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "SignalReleased",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -485,6 +584,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "colonyId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ColonyId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -500,15 +617,6 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -583,30 +691,57 @@
           "required": true,
           "typeClasses": []
         },
-        "probeStatus": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProbeStatus",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "probeTimestamp": {
+        "probeId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ProbeId",
+          "required": true,
+          "typeClasses": []
+        },
+        "probeValid": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "ProbeValid",
+          "required": false,
+          "typeClasses": []
+        },
+        "probedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "ProbeTimestamp",
+          "displayName": "ProbedAt",
           "required": true,
           "typeClasses": []
         },
-        "signalData": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SignalData",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "signalPayload": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SignalPayload",
           "required": true,
           "typeClasses": []
         },
@@ -634,7 +769,7 @@
     },
     "transfer-signal": {
       "apiName": "transfer-signal",
-      "description": "Record a horizontal signal transfer between two active colonies.",
+      "description": "Record a horizontal gene transfer event between two living colonies, moving signal payload from source to target.",
       "displayName": "Transfer Signal",
       "operations": [
         {
@@ -643,6 +778,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -658,15 +802,6 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -732,12 +867,21 @@
             }
           }
         },
-        "signalPayload": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SignalPayload",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -759,12 +903,39 @@
           "required": true,
           "typeClasses": []
         },
+        "transferComplete": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "TransferComplete",
+          "required": false,
+          "typeClasses": []
+        },
+        "transferId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TransferId",
+          "required": true,
+          "typeClasses": []
+        },
         "transferredAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "TransferredAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "transferredPayload": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TransferredPayload",
           "required": true,
           "typeClasses": []
         },
@@ -793,117 +964,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-saikin under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "ColonyRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -915,34 +1078,33 @@
           "apiName": "colonies",
           "cardinality": "MANY",
           "displayName": "colonies",
-          "linkTypeRid": "ri.ColonyRecord.colony-originates-from-probe.ProbeRecord",
-          "objectTypeApiName": "ProbeRecord",
+          "linkTypeRid": "ri.ColonyRecord.colony-at-location.LocationRecord",
+          "objectTypeApiName": "LocationRecord",
           "status": "ACTIVE"
         },
         {
-          "apiName": "colony",
-          "cardinality": "ONE",
-          "displayName": "colony",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.TransferRecord.transfer-connects-colonies.ColonyRecord",
-          "objectTypeApiName": "TransferRecord",
+          "apiName": "derivedProbes",
+          "cardinality": "MANY",
+          "displayName": "derivedProbes",
+          "linkTypeRid": "ri.ColonyRecord.colony-origin-probe.ProbeRecord",
+          "objectTypeApiName": "ProbeRecord",
           "status": "ACTIVE"
         },
         {
           "apiName": "sourceColony",
           "cardinality": "ONE",
           "displayName": "sourceColony",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.KiHandoffRecord.handoff-from-colony.ColonyRecord",
-          "objectTypeApiName": "KiHandoffRecord",
+          "foreignKeyPropertyApiName": "transferId",
+          "linkTypeRid": "ri.TransferRecord.transfer-source-colony.ColonyRecord",
+          "objectTypeApiName": "TransferRecord",
           "status": "ACTIVE"
         },
         {
-          "apiName": "lysedColony",
+          "apiName": "targetColony",
           "cardinality": "ONE",
-          "displayName": "lysedColony",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.LyseRecord.lyse-targets-colony.ColonyRecord",
+          "displayName": "targetColony",
+          "foreignKeyPropertyApiName": "lyseId",
+          "linkTypeRid": "ri.LyseRecord.lyse-target-colony.ColonyRecord",
           "objectTypeApiName": "LyseRecord",
           "status": "ACTIVE"
         }
@@ -951,7 +1113,7 @@
         "aliases": [],
         "apiName": "ColonyRecord",
         "datasources": [],
-        "description": "A bacterial colony formed at a probed location, carrying initial signal data from the probe.",
+        "description": "A bacterial colony formed at a probed location, carrying initial signal data.",
         "displayName": "Colony Record",
         "icon": {
           "color": "#2D72D2",
@@ -959,14 +1121,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "colonyId",
         "properties": {
-          "colonyStatus": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ColonyStatus",
-            "rid": "ri.ColonyRecord.colonyStatus",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ColonyRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "colonyId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ColonyId",
+            "rid": "ri.ColonyRecord.colonyId",
             "status": {
               "type": "active"
             },
@@ -991,18 +1165,6 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.ColonyRecord.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.ColonyRecord.entityId",
             "status": {
               "type": "active"
             },
@@ -1045,12 +1207,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "isAlive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsActive",
-            "rid": "ri.ColonyRecord.isActive",
+            "displayName": "IsAlive",
+            "rid": "ri.ColonyRecord.isAlive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "locationId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "LocationId",
+            "rid": "ri.ColonyRecord.locationId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lyseId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "LyseId",
+            "rid": "ri.ColonyRecord.lyseId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ColonyRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1069,12 +1267,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "signalCount": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "SignalCount",
-            "rid": "ri.ColonyRecord.signalCount",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ColonyRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "signalPayload": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SignalPayload",
+            "rid": "ri.ColonyRecord.signalPayload",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "transferId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TransferId",
+            "rid": "ri.ColonyRecord.transferId",
             "status": {
               "type": "active"
             },
@@ -1108,35 +1330,26 @@
         },
         "rid": "ri.ColonyRecord",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "colonyId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "KiHandoffRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
           "propertiesV2": {}
         }
       },
-      "linkTypes": [
-        {
-          "apiName": "handoffs",
-          "cardinality": "MANY",
-          "displayName": "handoffs",
-          "linkTypeRid": "ri.KiHandoffRecord.handoff-from-colony.ColonyRecord",
-          "objectTypeApiName": "ColonyRecord",
-          "status": "ACTIVE"
-        }
-      ],
+      "linkTypes": [],
       "objectType": {
         "aliases": [],
         "apiName": "KiHandoffRecord",
         "datasources": [],
-        "description": "A record representing the formatted output prepared for Ki absorb input, not actually sent anywhere.",
+        "description": "A formatted record prepared for Ki absorb input, displayed locally but not transmitted externally.",
         "displayName": "Ki Handoff Record",
         "icon": {
           "color": "#2D72D2",
@@ -1144,8 +1357,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "handoffId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KiHandoffRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1164,18 +1389,6 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.KiHandoffRecord.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.KiHandoffRecord.entityId",
             "status": {
               "type": "active"
             },
@@ -1218,24 +1431,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "handoffTimestamp": {
+          "handoffId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "HandoffTimestamp",
-            "rid": "ri.KiHandoffRecord.handoffTimestamp",
+            "displayName": "HandoffId",
+            "rid": "ri.KiHandoffRecord.handoffId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isDelivered": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsDelivered",
-            "rid": "ri.KiHandoffRecord.isDelivered",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KiHandoffRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "preparedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "PreparedAt",
+            "rid": "ri.KiHandoffRecord.preparedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KiHandoffRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1281,14 +1518,14 @@
         },
         "rid": "ri.KiHandoffRecord",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "handoffId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "LocationRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1300,9 +1537,18 @@
           "apiName": "location",
           "cardinality": "ONE",
           "displayName": "location",
-          "foreignKeyPropertyApiName": "entityId",
+          "foreignKeyPropertyApiName": "probeId",
           "linkTypeRid": "ri.ProbeRecord.probe-at-location.LocationRecord",
           "objectTypeApiName": "ProbeRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "locationRef2",
+          "cardinality": "ONE",
+          "displayName": "locationRef2",
+          "foreignKeyPropertyApiName": "colonyId",
+          "linkTypeRid": "ri.ColonyRecord.colony-at-location.LocationRecord",
+          "objectTypeApiName": "ColonyRecord",
           "status": "ACTIVE"
         }
       ],
@@ -1310,7 +1556,7 @@
         "aliases": [],
         "apiName": "LocationRecord",
         "datasources": [],
-        "description": "A geographic or logical location where probes are conducted and colonies form.",
+        "description": "A geographic or logical location where probes and colonies can exist.",
         "displayName": "Location Record",
         "icon": {
           "color": "#2D72D2",
@@ -1318,8 +1564,32 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "locationId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.LocationRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "colonyId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ColonyId",
+            "rid": "ri.LocationRecord.colonyId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1344,12 +1614,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "entityId": {
+          "environmentType": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EntityId",
-            "rid": "ri.LocationRecord.entityId",
+            "displayName": "EnvironmentType",
+            "rid": "ri.LocationRecord.environmentType",
             "status": {
               "type": "active"
             },
@@ -1380,12 +1650,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastProbedAt": {
+          "isActive": {
             "dataType": {
-              "type": "timestamp"
+              "type": "boolean"
             },
-            "displayName": "LastProbedAt",
-            "rid": "ri.LocationRecord.lastProbedAt",
+            "displayName": "IsActive",
+            "rid": "ri.LocationRecord.isActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "locationId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "LocationId",
+            "rid": "ri.LocationRecord.locationId",
             "status": {
               "type": "active"
             },
@@ -1404,12 +1686,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "probeCount": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "ProbeCount",
-            "rid": "ri.LocationRecord.probeCount",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.LocationRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "probeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ProbeId",
+            "rid": "ri.LocationRecord.probeId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registeredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegisteredAt",
+            "rid": "ri.LocationRecord.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.LocationRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1443,14 +1761,14 @@
         },
         "rid": "ri.LocationRecord",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "locationId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "LyseRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1459,10 +1777,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "lyseRecords",
+          "apiName": "lysisEvents",
           "cardinality": "MANY",
-          "displayName": "lyseRecords",
-          "linkTypeRid": "ri.LyseRecord.lyse-targets-colony.ColonyRecord",
+          "displayName": "lysisEvents",
+          "linkTypeRid": "ri.LyseRecord.lyse-target-colony.ColonyRecord",
           "objectTypeApiName": "ColonyRecord",
           "status": "ACTIVE"
         }
@@ -1471,7 +1789,7 @@
         "aliases": [],
         "apiName": "LyseRecord",
         "datasources": [],
-        "description": "A record of a colony being lysed, releasing its signals and ceasing activity.",
+        "description": "A lysis event that terminates a colony and releases its signal.",
         "displayName": "Lyse Record",
         "icon": {
           "color": "#2D72D2",
@@ -1479,8 +1797,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "lyseId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.LyseRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "colonyId": {
             "dataType": {
               "type": "string"
@@ -1517,18 +1847,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.LyseRecord.entityId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1553,6 +1871,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "lyseId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "LyseId",
+            "rid": "ri.LyseRecord.lyseId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "lysedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1565,12 +1895,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "releasedSignalCount": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "ReleasedSignalCount",
-            "rid": "ri.LyseRecord.releasedSignalCount",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.LyseRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "releasedPayload": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReleasedPayload",
+            "rid": "ri.LyseRecord.releasedPayload",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.LyseRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "signalReleased": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "SignalReleased",
+            "rid": "ri.LyseRecord.signalReleased",
             "status": {
               "type": "active"
             },
@@ -1604,14 +1970,14 @@
         },
         "rid": "ri.LyseRecord",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "lyseId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "ProbeRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1631,9 +1997,27 @@
           "apiName": "originProbe",
           "cardinality": "ONE",
           "displayName": "originProbe",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ColonyRecord.colony-originates-from-probe.ProbeRecord",
+          "foreignKeyPropertyApiName": "colonyId",
+          "linkTypeRid": "ri.ColonyRecord.colony-origin-probe.ProbeRecord",
           "objectTypeApiName": "ColonyRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.saikin-bacterial-colony-to-repository-anchor.ProbeRecord",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.saikin-bacterial-colony-to-canonical-parent.ProbeRecord",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1641,7 +2025,7 @@
         "aliases": [],
         "apiName": "ProbeRecord",
         "datasources": [],
-        "description": "A record of an environment probe conducted at a specific location, capturing signal data.",
+        "description": "An environment probe at a specific location, capturing signal data before colony formation.",
         "displayName": "Probe Record",
         "icon": {
           "color": "#2D72D2",
@@ -1649,8 +2033,32 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "probeId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ProbeRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "colonyId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ColonyId",
+            "rid": "ri.ProbeRecord.colonyId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1669,18 +2077,6 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.ProbeRecord.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.ProbeRecord.entityId",
             "status": {
               "type": "active"
             },
@@ -1723,36 +2119,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "probeStatus": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProbeStatus",
-            "rid": "ri.ProbeRecord.probeStatus",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ProbeRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "probeTimestamp": {
+          "probeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ProbeId",
+            "rid": "ri.ProbeRecord.probeId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "probeValid": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "ProbeValid",
+            "rid": "ri.ProbeRecord.probeValid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "probedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "ProbeTimestamp",
-            "rid": "ri.ProbeRecord.probeTimestamp",
+            "displayName": "ProbedAt",
+            "rid": "ri.ProbeRecord.probedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "signalData": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SignalData",
-            "rid": "ri.ProbeRecord.signalData",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ProbeRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "signalPayload": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SignalPayload",
+            "rid": "ri.ProbeRecord.signalPayload",
             "status": {
               "type": "active"
             },
@@ -1786,14 +2218,14 @@
         },
         "rid": "ri.ProbeRecord",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "probeId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "TransferRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1802,10 +2234,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "transfers",
+          "apiName": "outgoingTransfers",
           "cardinality": "MANY",
-          "displayName": "transfers",
-          "linkTypeRid": "ri.TransferRecord.transfer-connects-colonies.ColonyRecord",
+          "displayName": "outgoingTransfers",
+          "linkTypeRid": "ri.TransferRecord.transfer-source-colony.ColonyRecord",
           "objectTypeApiName": "ColonyRecord",
           "status": "ACTIVE"
         }
@@ -1814,7 +2246,7 @@
         "aliases": [],
         "apiName": "TransferRecord",
         "datasources": [],
-        "description": "A record of horizontal signal transfer between two colonies.",
+        "description": "A horizontal gene transfer event between two colonies.",
         "displayName": "Transfer Record",
         "icon": {
           "color": "#2D72D2",
@@ -1822,8 +2254,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "transferId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TransferRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1842,18 +2286,6 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.TransferRecord.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.TransferRecord.entityId",
             "status": {
               "type": "active"
             },
@@ -1884,12 +2316,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "signalPayload": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SignalPayload",
-            "rid": "ri.TransferRecord.signalPayload",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TransferRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TransferRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1920,12 +2364,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "transferComplete": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "TransferComplete",
+            "rid": "ri.TransferRecord.transferComplete",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "transferId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TransferId",
+            "rid": "ri.TransferRecord.transferId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "transferredAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "TransferredAt",
             "rid": "ri.TransferRecord.transferredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "transferredPayload": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TransferredPayload",
+            "rid": "ri.TransferRecord.transferredPayload",
             "status": {
               "type": "active"
             },
@@ -1959,57 +2439,179 @@
         },
         "rid": "ri.TransferRecord",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "transferId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "saikinBacterialColonyGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "saikinBacterialColonyGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.saikin-bacterial-colony-to-repository-anchor.ProbeRecord",
+          "objectTypeApiName": "ProbeRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "saikinBacterialColonyDomainItems",
+          "cardinality": "MANY",
+          "displayName": "saikinBacterialColonyDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.saikin-bacterial-colony-to-canonical-parent.ProbeRecord",
+          "objectTypeApiName": "ProbeRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiSaikin",
-    "description": "Ontology for the Saikin horizontal signal-transfer domain where bacterial colonies probe environments, form, transfer signals, and lyse.",
+    "description": "Ontology for on-device bacterial colony simulation: probing environments, forming colonies, transferring horizontal signals, lysing, and preparing Ki handoff records.",
     "displayName": "Saikin Colony Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-saikin-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

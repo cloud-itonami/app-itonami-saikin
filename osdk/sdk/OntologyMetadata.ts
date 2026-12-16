@@ -1,5 +1,5 @@
 export type $ExpectedClientVersion = '2.96.0';
-export const $osdkMetadata = { extraUserAgent: '@itonami/saikin-colony-ontology-osdk/1' };
+export const $osdkMetadata = { extraUserAgent: '@itonami/saikin-bacterial-colony-osdk/1' };
 
 export const $ontologyRid = 'ri.ontology.main.ontology.cloud-itonami-app-itonami-saikin-v1';
 /**

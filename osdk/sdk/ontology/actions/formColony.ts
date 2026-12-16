@@ -11,8 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace formColony {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    colonyStatus: {
-      displayName: 'ColonyStatus';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    colonyId: {
+      displayName: 'ColonyId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -28,12 +34,6 @@ export namespace formColony {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -53,11 +53,29 @@ export namespace formColony {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    isAlive: {
+      displayName: 'IsAlive';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
+    };
+    locationId: {
+      displayName: 'LocationId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    lyseId: {
+      displayName: 'LyseId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     originProbeId: {
       displayName: 'OriginProbeId';
@@ -65,11 +83,23 @@ export namespace formColony {
       nullable: false;
       type: 'string';
     };
-    signalCount: {
-      displayName: 'SignalCount';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    signalPayload: {
+      displayName: 'SignalPayload';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'string';
+    };
+    transferId: {
+      displayName: 'TransferId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,16 +116,16 @@ export namespace formColony {
   };
 
   /**
-   * Form a new colony at a location using signal data from a prior probe. Requires an existing probe record.
+   * Create a new colony record seeded from a prior probe at the same location. Requires a valid probe to exist first.
    */
   export interface Params {
-    readonly colonyStatus: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly colonyId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
@@ -103,11 +133,21 @@ export namespace formColony {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isAlive?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly locationId: ActionParam.PrimitiveType<'string'>;
+
+    readonly lyseId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly originProbeId: ActionParam.PrimitiveType<'string'>;
 
-    readonly signalCount: ActionParam.PrimitiveType<'integer'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly signalPayload: ActionParam.PrimitiveType<'string'>;
+
+    readonly transferId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +157,7 @@ export namespace formColony {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Form a new colony at a location using signal data from a prior probe. Requires an existing probe record.
+     * Create a new colony record seeded from a prior probe at the same location. Requires a valid probe to exist first.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: formColony.Params,
@@ -132,29 +172,34 @@ export namespace formColony {
 }
 
 /**
- * Form a new colony at a location using signal data from a prior probe. Requires an existing probe record.
+ * Create a new colony record seeded from a prior probe at the same location. Requires a valid probe to exist first.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} colonyStatus
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} colonyId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"timestamp">} [formedAt]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isAlive]
+ * @param {ActionParam.PrimitiveType<"string">} locationId
+ * @param {ActionParam.PrimitiveType<"string">} [lyseId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} originProbeId
- * @param {ActionParam.PrimitiveType<"integer">} signalCount
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} signalPayload
+ * @param {ActionParam.PrimitiveType<"string">} [transferId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface formColony extends ActionDefinition<formColony.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'formColony';
-    description: 'Form a new colony at a location using signal data from a prior probe. Requires an existing probe record.';
+    description: 'Create a new colony record seeded from a prior probe at the same location. Requires a valid probe to exist first.';
     displayName: 'Form Colony';
     modifiedEntities: {
       ColonyRecord: {

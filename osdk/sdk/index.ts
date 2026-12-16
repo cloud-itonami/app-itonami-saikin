@@ -6,9 +6,11 @@ export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
   ColonyRecord,
+  RepositoryAnchor,
   KiHandoffRecord,
   LocationRecord,
   LyseRecord,
+  SekaiShushuDomain,
   ProbeRecord,
   TransferRecord,
 } from './ontology/objects.js';
